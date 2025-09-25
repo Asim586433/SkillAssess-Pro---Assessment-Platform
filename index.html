@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillAssess Pro | Assessment Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --danger: #e63946;
+            --warning: #fca311;
+            --gray: #6c757d;
+            --gray-light: #adb5bd;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Main Content */
+        main {
+            min-height: calc(100vh - 160px);
+            padding: 2rem 0;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Homepage */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f0f0f0;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* Assessment Page */
+        .assessment-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .question.active {
+            display: block;
+        }
+
+        .question h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option:hover {
+            background-color: #f8f9fa;
+            border-color: var(--primary);
+        }
+
+        .option.selected {
+            background-color: #e7f1ff;
+            border-color: var(--primary);
+        }
+
+        .option input {
+            margin-right: 1rem;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* Results Page */
+        .results-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .score-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .score-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .score-card .score {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .subscores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .subscore {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .subscore h4 {
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+        }
+
+        .subscore .score {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .recommendations {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .recommendations h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* Payment Page */
+        .payment-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .payment-container h2 {
+            margin-bottom: 1rem;
+        }
+
+        .payment-container p {
+            margin-bottom: 2rem;
+            color: var(--gray);
+        }
+
+        .payment-details {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .payment-details h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .payment-details ul {
+            list-style-type: none;
+        }
+
+        .payment-details li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .payment-details li:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Admin Dashboard */
+        .admin-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-box input {
+            padding: 0.5rem 1rem;
+            border: 1px solid #e9ecef;
+            border-radius: var(--border-radius);
+            width: 300px;
+        }
+
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .user-table th, .user-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .user-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .user-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status.completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status.pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                box-shadow: var(--box-shadow);
+                padding: 1rem 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .user-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>SkillAssess Pro</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="assessment">Assessment</a></li>
+                    <li><a href="#" class="nav-link" data-page="results">Results</a></li>
+                    <li><a href="#" class="nav-link" data-page="payment">Payment</a></li>
+                    <li><a href="#" class="nav-link" data-page="admin">Admin</a></li>
+                </ul>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Homepage -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Welcome to SkillAssess Pro</h1>
+                <p>Take our comprehensive assessments to evaluate your skills, get personalized feedback, and track your progress over time.</p>
+                <a href="#" class="btn start-assessment-btn">Start Assessment</a>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-tasks"></i>
+                    <h3>Comprehensive Assessments</h3>
+                    <p>Our assessments cover a wide range of topics and skill levels to provide accurate evaluations.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Detailed Analytics</h3>
+                    <p>Get in-depth insights into your performance with detailed reports and progress tracking.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <h3>Exportable Reports</h3>
+                    <p>Download your results as PDF reports to share with mentors or for your records.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Page -->
+        <section id="assessment" class="page">
+            <div class="assessment-container">
+                <h2>Skill Assessment</h2>
+                <p>Answer the following questions to evaluate your skills. You can navigate between questions using the Next and Previous buttons.</p>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Progress: <span id="progress-percent">0%</span></span>
+                        <span>Question <span id="current-question">1</span> of <span id="total-questions">5</span></span>
+                    </div>
+                </div>
+
+                <form id="assessment-form">
+                    <div class="question active" id="question-1">
+                        <h3>How would you rate your problem-solving skills?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="1">
+                                <span>Beginner - I need guidance to solve most problems</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="2">
+                                <span>Intermediate - I can solve common problems with some help</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="3">
+                                <span>Advanced - I can solve most problems independently</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="4">
+                                <span>Expert - I can solve complex problems and help others</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="question-2">
+                        <h3>How comfortable are you with learning new technologies?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="1">
+                                <span>Not comfortable - I prefer sticking to what I know</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="2">
+                                <span>Somewhat comfortable - I can learn with significant guidance</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="3">
+                                <span>Comfortable - I can learn new technologies with some resources</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="4">
+                                <span>Very comfortable - I quickly adapt to and master new technologies</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="question-3">
+                        <h3>How effective are your communication skills in a team setting?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q3" value="1">
+                                <span>I struggle to express my ideas clearly</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="2">
+                                <span>I can communicate but sometimes have difficulty</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="3">
+                                <span>I communicate effectively in most situations</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="4">
+                                <span>I excel at communication and often facilitate team discussions</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="question-4">
+                        <h3>How would you describe your time management abilities?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="1">
+                                <span>I often struggle to meet deadlines</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="2">
+                                <span>I usually meet deadlines but with last-minute efforts</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="3">
+                                <span>I consistently meet deadlines with good planning</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="4">
+                                <span>I excel at time management and often help others improve</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question" id="question-5">
+                        <h3>How would you rate your ability to work under pressure?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q5" value="1">
+                                <span>I find it very difficult to perform under pressure</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="2">
+                                <span>I can handle mild pressure but struggle with high-stress situations</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="3">
+                                <span>I perform reasonably well under pressure</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="4">
+                                <span>I thrive under pressure and deliver my best work</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn btn-secondary" id="prev-btn" disabled>Previous</button>
+                        <button type="button" class="btn" id="next-btn">Next Question</button>
+                        <button type="submit" class="btn" id="submit-btn" style="display: none;">Submit Assessment</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Results Page -->
+        <section id="results" class="page">
+            <div class="results-container">
+                <h2>Your Assessment Results</h2>
+                
+                <div class="score-card">
+                    <h2>Overall Score</h2>
+                    <div class="score">78%</div>
+                    <p>You're performing well! Continue developing your skills to reach the next level.</p>
+                </div>
+
+                <div class="subscores">
+                    <div class="subscore">
+                        <h4>Problem Solving</h4>
+                        <div class="score">85%</div>
+                    </div>
+                    <div class="subscore">
+                        <h4>Adaptability</h4>
+                        <div class="score">70%</div>
+                    </div>
+                    <div class="subscore">
+                        <h4>Communication</h4>
+                        <div class="score">80%</div>
+                    </div>
+                    <div class="subscore">
+                        <h4>Time Management</h4>
+                        <div class="score">75%</div>
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h3>Recommendations</h3>
+                    <p>Based on your results, we recommend focusing on improving your adaptability skills. Consider taking on projects that require learning new technologies or methodologies. Your problem-solving and communication skills are strengths - leverage these in team settings.</p>
+                    <p>We also suggest practicing time management techniques like the Pomodoro method to enhance your productivity.</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn" id="download-pdf">
+                        <i class="fas fa-download"></i> Download PDF Report
+                    </button>
+                    <button class="btn btn-secondary" id="retake-assessment">
+                        <i class="fas fa-redo"></i> Retake Assessment
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Page -->
+        <section id="payment" class="page">
+            <div class="payment-container">
+                <h2>Complete Your Purchase</h2>
+                <p>Unlock full access to your assessment results and personalized recommendations.</p>
+                
+                <div class="payment-details">
+                    <h3>Order Summary</h3>
+                    <ul>
+                        <li>
+                            <span>Skill Assessment</span>
+                            <span>$29.99</span>
+                        </li>
+                        <li>
+                            <span>Detailed Report</span>
+                            <span>Included</span>
+                        </li>
+                        <li>
+                            <span>Personalized Recommendations</span>
+                            <span>Included</span>
+                        </li>
+                        <li>
+                            <span>Total</span>
+                            <span>$29.99</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="btn" id="checkout-button" style="width: 100%;">
+                    <i class="fas fa-lock"></i> Proceed to Checkout
+                </button>
+                
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--gray);">
+                    <i class="fas fa-shield-alt"></i> Your payment information is secure and encrypted.
+                </p>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin" class="page">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h2>Admin Dashboard</h2>
+                    <div class="search-box">
+                        <input type="text" id="search-user" placeholder="Search by name or ID">
+                        <button class="btn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Assessment Date</th>
+                            <th>Score</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#001</td>
+                            <td>John Smith</td>
+                            <td>john.smith@example.com</td>
+                            <td>2023-06-15</td>
+                            <td>85%</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td>
+                                <button class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#002</td>
+                            <td>Sarah Johnson</td>
+                            <td>sarah.j@example.com</td>
+                            <td>2023-06-18</td>
+                            <td>92%</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td>
+                                <button class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#003</td>
+                            <td>Michael Brown</td>
+                            <td>m.brown@example.com</td>
+                            <td>2023-06-20</td>
+                            <td>78%</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td>
+                                <button class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#004</td>
+                            <td>Emily Davis</td>
+                            <td>emily.davis@example.com</td>
+                            <td>2023-06-22</td>
+                            <td>-</td>
+                            <td><span class="status pending">In Progress</span></td>
+                            <td>
+                                <button class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.9rem;">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <button class="btn">
+                    <i class="fas fa-download"></i> Export to CSV
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SkillAssess Pro</h3>
+                    <p>Providing comprehensive skill assessments to help individuals and organizations measure and improve performance.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Assessments</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@skillassesspro.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Business Ave, Suite 100</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 SkillAssess Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+            
+            // Page navigation
+            const navLinksAll = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            
+            navLinksAll.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and pages
+                    navLinksAll.forEach(l => l.classList.remove('active'));
+                    pages.forEach(page => page.classList.remove('active'));
+                    
+                    // Add active class to clicked link and corresponding page
+                    this.classList.add('active');
+                    const pageId = this.getAttribute('data-page');
+                    document.getElementById(pageId).classList.add('active');
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                });
+            });
+            
+            // Start assessment button on homepage
+            const startAssessmentBtn = document.querySelector('.start-assessment-btn');
+            startAssessmentBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and pages
+                navLinksAll.forEach(l => l.classList.remove('active'));
+                pages.forEach(page => page.classList.remove('active'));
+                
+                // Add active class to assessment link and page
+                document.querySelector('[data-page="assessment"]').classList.add('active');
+                document.getElementById('assessment').classList.add('active');
+            });
+            
+            // Assessment functionality
+            const questions = document.querySelectorAll('.question');
+            const nextBtn = document.getElementById('next-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const progressBar = document.getElementById('progress');
+            const progressPercent = document.getElementById('progress-percent');
+            const currentQuestion = document.getElementById('current-question');
+            const totalQuestions = document.getElementById('total-questions');
+            const options = document.querySelectorAll('.option');
+            
+            let currentQuestionIndex = 0;
+            totalQuestions.textContent = questions.length;
+            
+            // Update progress bar
+            function updateProgress() {
+                const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+                progressBar.style.width = `${progress}%`;
+                progressPercent.textContent = `${Math.round(progress)}%`;
+                currentQuestion.textContent = currentQuestionIndex + 1;
+            }
+            
+            // Show current question
+            function showQuestion(index) {
+                questions.forEach((question, i) => {
+                    if (i === index) {
+                        question.classList.add('active');
+                    } else {
+                        question.classList.remove('active');
+                    }
+                });
+                
+                // Update button states
+                prevBtn.disabled = index === 0;
+                nextBtn.style.display = index === questions.length - 1 ? 'none' : 'inline-block';
+                submitBtn.style.display = index === questions.length - 1 ? 'inline-block' : 'none';
+                
+                updateProgress();
+            }
+            
+            // Next question
+            nextBtn.addEventListener('click', function() {
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    showQuestion(currentQuestionIndex);
+                }
+            });
+            
+            // Previous question
+            prevBtn.addEventListener('click', function() {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    showQuestion(currentQuestionIndex);
+                }
+            });
+            
+            // Option selection
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    const radio = this.querySelector('input[type="radio"]');
+                    radio.checked = true;
+                    
+                    // Remove selected class from all options in this question
+                    const questionOptions = this.closest('.question').querySelectorAll('.option');
+                    questionOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Form submission
+            const assessmentForm = document.getElementById('assessment-form');
+            assessmentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // In a real application, you would process the form data here
+                // For this demo, we'll just navigate to the results page
+                
+                // Remove active class from all links and pages
+                navLinksAll.forEach(l => l.classList.remove('active'));
+                pages.forEach(page => page.classList.remove('active'));
+                
+                // Add active class to results link and page
+                document.querySelector('[data-page="results"]').classList.add('active');
+                document.getElementById('results').classList.add('active');
+            });
+            
+            // Retake assessment button
+            const retakeAssessmentBtn = document.getElementById('retake-assessment');
+            retakeAssessmentBtn.addEventListener('click', function() {
+                // Reset assessment
+                currentQuestionIndex = 0;
+                showQuestion(currentQuestionIndex);
+                assessmentForm.reset();
+                
+                // Remove selected class from all options
+                options.forEach(option => option.classList.remove('selected'));
+                
+                // Navigate to assessment page
+                navLinksAll.forEach(l => l.classList.remove('active'));
+                pages.forEach(page => page.classList.remove('active'));
+                
+                document.querySelector('[data-page="assessment"]').classList.add('active');
+                document.getElementById('assessment').classList.add('active');
+            });
+            
+            // Download PDF button
+            const downloadPdfBtn = document.getElementById('download-pdf');
+            downloadPdfBtn.addEventListener('click', function() {
+                alert('In a real application, this would download your PDF report. This is a demo.');
+            });
+            
+            // Checkout button
+            const checkoutBtn = document.getElementById('checkout-button');
+            checkoutBtn.addEventListener('click', function() {
+                alert('In a real application, this would redirect to a secure payment processor. This is a demo.');
+            });
+            
+            // Initialize the assessment
+            showQuestion(currentQuestionIndex);
+        });
+    </script>
+</body>
+</html>
